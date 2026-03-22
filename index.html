@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Fitness Produkt Finder</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #0f172a;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 30px;
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      max-width: 300px;
+      margin-top: 20px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    .product {
+      background: #1e293b;
+      margin: 15px auto;
+      padding: 15px;
+      border-radius: 15px;
+      width: 80%;
+      max-width: 350px;
+    }
+
+    button {
+      padding: 8px 15px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #22c55e;
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💪 Supplement Finder</h1>
+
+  <input type="text" id="search" placeholder="z.B. Kreatin..." onkeyup="searchProduct()">
+
+  <div id="results"></div>
+
+  <script>
+    const products = [
+      {
+        name: "ESN Kreatin Monohydrat",
+        price: "19.99€",
+        shop: "ESN",
+        link: "https://www.esn.com"
+      },
+      {
+        name: "MyProtein Impact Whey",
+        price: "24.99€",
+        shop: "MyProtein",
+        link: "https://www.myprotein.de"
+      },
+      {
+        name: "Optimum Nutrition Whey",
+        price: "29.99€",
+        shop: "Amazon",
+        link: "https://www.amazon.de"
+      }
+    ];
+
+    function searchProduct() {
+      const input = document.getElementById("search").value.toLowerCase();
+      const results = document.getElementById("results");
+
+      results.innerHTML = "";
+
+      const filtered = products.filter(p => p.name.toLowerCase().includes(input));
+
+      filtered.forEach(p => {
+        results.innerHTML += `
+          <div class="product">
+            <h3>${p.name}</h3>
+            <p>${p.price} - ${p.shop}</p>
+            <a href="${p.link}" target="_blank">
+              <button>Kaufen</button>
+            </a>
+          </div>
+        `;
+      });
+    }
+  </script>
+
+</body>
+</html>
